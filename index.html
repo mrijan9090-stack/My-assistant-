@@ -20,16 +20,13 @@
     overflow: hidden;
   }
 
-  /* Top Header */
   .top-bar { width: 100%; padding: 15px 20px; display: flex; justify-content: space-between; align-items: center; z-index: 10;}
   .names { display: flex; gap: 10px; align-items: baseline; }
   .akta { font-family: 'Dancing Script', cursive; font-size: 32px; color: #ff66a3; text-shadow: 0 0 15px #ff0066; }
   .alex { font-size: 22px; font-weight: bold; color: #00d4ff; text-shadow: 0 0 15px #0055ff; }
 
-  /* Main Visual Container */
-  .visual-container { position: relative; width: 100%; height: 350px; display: flex; justify-content: center; align-items: center; margin-top: 10px;}
+  .visual-container { position: relative; width: 100%; height: 380px; display: flex; justify-content: center; align-items: center; margin-top: 10px;}
 
-  /* Menu Buttons */
   .menu-buttons { position: absolute; left: 15px; top: 10px; display: flex; flex-direction: column; gap: 20px; z-index: 10; }
   .menu-btn {
     background: rgba(5, 10, 5, 0.8); border: 1px solid rgba(0, 255, 100, 0.3); border-radius: 25px;
@@ -43,7 +40,6 @@
   .menu-btn:nth-child(4) { border-color: #00ff66; }
   .menu-btn.active { background: rgba(0, 255, 100, 0.15); box-shadow: 0 0 15px rgba(0, 255, 100, 0.3); }
 
-  /* SVG Lines */
   .svg-lines { position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: 1; pointer-events: none; }
   path { fill: none; stroke-width: 2; stroke-dasharray: 6 6; }
   .line-memory { stroke: #00d4ff; animation: dash 20s linear infinite; }
@@ -52,14 +48,12 @@
   .line-settings { stroke: #00ff66; animation: dash 20s linear infinite; }
   @keyframes dash { to { stroke-dashoffset: -1000; } }
 
-  /* Outer Circle (Screen Ke Andar) */
   .outer-circle {
     position: absolute; left: 70%; top: 50%; transform: translate(-50%, -50%);
     width: 200px; height: 200px; border-radius: 50%; border: 1px solid rgba(0, 255, 100, 0.1);
     z-index: 1; pointer-events: none;
   }
 
-  /* Center Heart Area */
   .heart-area {
     position: absolute; left: 70%; top: 50%; transform: translate(-50%, -50%);
     width: 140px; height: 140px;
@@ -104,7 +98,6 @@
 
   .status-text { position: absolute; bottom: 10px; left: 70%; transform: translateX(-50%); color: #00ff66; font-size: 14px; z-index: 10; font-weight: bold;}
 
-  /* Intelligence Box Layout */
   .info-layout {
     width: 90%; max-width: 400px; display: flex; justify-content: space-between; margin-top: 15px; z-index: 20;
   }
@@ -123,11 +116,9 @@
   .sys-fill { width: 70%; height: 100%; background: #00ff66; border-radius: 2px;}
   .sys-text { font-size: 9px; color: #aaa; }
 
-  /* Content Areas */
   .content-area { width: 100%; flex: 1; background: rgba(5, 10, 5, 0.95); padding: 15px; display: none; flex-direction: column; z-index: 30; position: absolute; top: 0; bottom: 60px; padding-top: 70px;}
   .content-area.active { display: flex; }
   
-  /* Chat UI */
   .chat-box { width: 100%; flex: 1; display: flex; flex-direction: column; }
   .messages { flex: 1; padding: 5px 0; overflow-y: auto; display: flex; flex-direction: column; gap: 8px; }
   .msg { padding: 8px 12px; border-radius: 12px; max-width: 85%; font-size: 13px; line-height: 1.4; word-wrap: break-word; }
@@ -138,12 +129,10 @@
   .send-btn { padding: 10px 15px; margin-left: 5px; border-radius: 20px; border: none; background: #00ff66; color: black; font-weight: bold; font-size: 13px; cursor: pointer; }
   .play-btn { background: #fff; color: #00ff66; border: none; border-radius: 20px; padding: 5px 15px; font-weight: bold; margin-top: 5px; cursor: pointer; display: flex; justify-content: center; align-items: center; font-size: 12px;}
 
-  /* Settings List */
   .settings-list { display: flex; flex-direction: column; gap: 10px; margin-top: 10px; }
   .setting-item { background: rgba(0,255,100,0.1); border: 1px solid #00ff66; padding: 12px; border-radius: 10px; cursor: pointer; font-size: 14px; font-weight: 600; color: white; }
   .setting-item:hover { background: rgba(0,255,100,0.2); }
 
-  /* Bottom Navigation */
   .bottom-nav { width: 100%; display: flex; justify-content: space-around; align-items: center; background: #050a05; padding: 10px 0; border-top: 1px solid #1a3a1f; padding-bottom: 15px; z-index: 40; position: absolute; bottom: 0;}
   .nav-item { display: flex; flex-direction: column; align-items: center; color: #555; font-size: 11px; cursor: pointer; }
   .nav-item.active { color: #00ff66; }
@@ -164,7 +153,6 @@
 
   <div class="visual-container" id="visualContainer">
     <div class="outer-circle"></div>
-    <!-- Adjusted SVG paths to stay within screen bounds -->
     <svg class="svg-lines">
       <path class="line-memory" d="M 150 35 Q 200 35 210 100" />
       <path class="line-chat" d="M 150 100 Q 190 100 200 140" />
@@ -278,9 +266,7 @@
   </div>
 
 <script>
-  // ⚠️ YAHAN APNI API KEY DALEIN
-  const API_KEY = "AQ.Ab8RN6KdlSKGaNiXt4v4QsP9-Ujet4Eli68nWEUOTRFyb-7iWw"; 
-  
+  const API_KEY = "AQ.Ab8RN6JkEB58sPIdcLU3yrxOdGswWjQKNplq3S1NN11EvYw66w"; 
   const heartBox = document.getElementById("heartBox");
   const voiceHeartBox = document.getElementById("voiceHeartBox");
   const visualContainer = document.getElementById("visualContainer");
