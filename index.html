@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Akta & Alex</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@300;400;600&display=swap');
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  
+  body {
+    background-color: #030604;
+    background-image: radial-gradient(circle at 50% 40%, #0a1c0d 0%, #030604 100%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    height: 100vh;
+    font-family: 'Poppins', sans-serif;
+    color: white;
+    overflow: hidden;
+  }
+
+  /* Top Header */
+  .top-bar { width: 100%; padding: 15px 20px; display: flex; justify-content: space-between; align-items: center; z-index: 10;}
+  .names { display: flex; gap: 10px; align-items: baseline; }
+  .akta { font-family: 'Dancing Script', cursive; font-size: 32px; color: #ff66a3; text-shadow: 0 0 15px #ff0066; }
+  .alex { font-size: 22px; font-weight: bold; color: #00d4ff; text-shadow: 0 0 15px #0055ff; }
+
+  /* Main Visual Container */
+  .visual-container { position: relative; width: 100%; height: 350px; display: flex; justify-content: center; align-items: center; margin-top: 10px;}
+
+  /* Menu Buttons */
+  .menu-buttons { position: absolute; left: 15px; top: 10px; display: flex; flex-direction: column; gap: 20px; z-index: 10; }
+  .menu-btn {
+    background: rgba(5, 10, 5, 0.8); border: 1px solid rgba(0, 255, 100, 0.3); border-radius: 25px;
+    padding: 8px 14px; color: white; font-weight: 600; font-size: 11px; letter-spacing: 1px;
+    display: flex; align-items: center; gap: 8px; cursor: pointer; transition: 0.3s; width: 130px;
+  }
+  .menu-btn .dot { width: 8px; height: 8px; background: #00ff66; border-radius: 50%; box-shadow: 0 0 10px #00ff66; }
+  .menu-btn:nth-child(1) { border-color: #00d4ff; }
+  .menu-btn:nth-child(2) { border-color: #ffd700; }
+  .menu-btn:nth-child(3) { border-color: #ffffff; }
+  .menu-btn:nth-child(4) { border-color: #00ff66; }
+  .menu-btn.active { background: rgba(0, 255, 100, 0.15); box-shadow: 0 0 15px rgba(0, 255, 100, 0.3); }
+
+  /* SVG Lines */
+  .svg-lines { position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: 1; pointer-events: none; }
+  path { fill: none; stroke-width: 2; stroke-dasharray: 6 6; }
+  .line-memory { stroke: #00d4ff; animation: dash 20s linear infinite; }
+  .line-chat { stroke: #ffd700; animation: dash 20s linear infinite; }
+  .line-soul { stroke: #ffffff; animation: dash 20s linear infinite; }
+  .line-settings { stroke: #00ff66; animation: dash 20s linear infinite; }
+  @keyframes dash { to { stroke-dashoffset: -1000; } }
+
+  /* Outer Circle (Screen Ke Andar) */
+  .outer-circle {
+    position: absolute; left: 70%; top: 50%; transform: translate(-50%, -50%);
+    width: 200px; height: 200px; border-radius: 50%; border: 1px solid rgba(0, 255, 100, 0.1);
+    z-index: 1; pointer-events: none;
+  }
+
+  /* Center Heart Area */
+  .heart-area {
+    position: absolute; left: 70%; top: 50%; transform: translate(-50%, -50%);
+    width: 140px; height: 140px;
+    display: flex; justify-content: center; align-items: center; 
+    border-radius: 50%; border: 2px solid rgba(0, 255, 100, 0.3); 
+    background: radial-gradient(circle, rgba(0,255,100,0.05) 0%, transparent 70%);
+    z-index: 2;
+  }
+  
+  .heart-box { 
+    position: relative; width: 80px; height: 80px;
+    display: flex; justify-content: center; align-items: center; 
+    animation: float 3s ease-in-out infinite;
+    z-index: 3;
+  }
+  
+  .heart-box.talking .wave { 
+    position: absolute; width: 100%; height: 100%; border-radius: 50%; 
+    background: rgba(255, 0, 102, 0.4); animation: wavePulse 1s ease-out infinite; z-index: 1; 
+  }
+
+  .ring { position: absolute; width: 100%; height: 100%; border-radius: 50%; border: 2px dashed rgba(255, 102, 163, 0.5); animation: spin 10s linear infinite; z-index: 2; }
+  .ring2 { position: absolute; width: 80%; height: 80%; border-radius: 50%; border: 2px solid transparent; border-top: 2px solid #00d4ff; border-bottom: 2px solid #00d4ff; animation: spin-rev 5s linear infinite; z-index: 2; }
+  
+  .heart { 
+    width: 40px; height: 40px; 
+    background: linear-gradient(45deg, #ff0066, #00d4ff); 
+    transform: rotate(-45deg); box-shadow: 0 0 20px #ff0066, 0 0 30px #00d4ff; 
+    animation: beat 1.2s infinite; z-index: 3; transition: all 0.3s ease; 
+  }
+  .heart::before, .heart::after { content: ''; position: absolute; width: 40px; height: 40px; background: inherit; border-radius: 50%; }
+  .heart::before { top: -20px; left: 0; background: #ff0066; }
+  .heart::after { top: 0; left: 20px; background: #00d4ff; }
+  
+  .heart-box.talking .heart { box-shadow: 0 0 60px #fff, 0 0 100px #ff0066, 0 0 120px #00d4ff; animation: beat 0.5s infinite; }
+
+  @keyframes float { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-8px); } }
+  @keyframes spin { 100% { transform: rotate(360deg); } }
+  @keyframes spin-rev { 100% { transform: rotate(-360deg); } }
+  @keyframes beat { 0%, 100% { transform: rotate(-45deg) scale(1); } 50% { transform: rotate(-45deg) scale(1.1); } }
+  @keyframes wavePulse { 0% { transform: scale(1); opacity: 0.8; } 100% { transform: scale(2); opacity: 0; } }
+
+  .status-text { position: absolute; bottom: 10px; left: 70%; transform: translateX(-50%); color: #00ff66; font-size: 14px; z-index: 10; font-weight: bold;}
+
+  /* Intelligence Box Layout */
+  .info-layout {
+    width: 90%; max-width: 400px; display: flex; justify-content: space-between; margin-top: 15px; z-index: 20;
+  }
+  .brief-box { width: 48%; }
+  .brief-title { font-size: 11px; color: #fff; font-weight: 600; letter-spacing: 1px; margin-bottom: 8px;}
+  .brief-text { font-size: 11px; color: #ccc; line-height: 1.4; border-left: 2px solid #00ff66; padding-left: 8px; margin-bottom: 10px;}
+  .brief-more { font-size: 11px; color: #00ff66; font-weight: 600; cursor: pointer;}
+  
+  .system-box { 
+    width: 48%; background: #0a1c0d; border: 1px solid #1a3a1f; border-radius: 10px; 
+    padding: 10px; display: flex; flex-direction: column;
+  }
+  .sys-title { font-size: 10px; color: #fff; font-weight: 600; display: flex; justify-content: space-between; margin-bottom: 5px;}
+  .sys-title span { color: #00ff66; }
+  .sys-bar { width: 100%; height: 4px; background: #1a3a1f; margin-bottom: 5px; border-radius: 2px;}
+  .sys-fill { width: 70%; height: 100%; background: #00ff66; border-radius: 2px;}
+  .sys-text { font-size: 9px; color: #aaa; }
+
+  /* Content Areas */
+  .content-area { width: 100%; flex: 1; background: rgba(5, 10, 5, 0.95); padding: 15px; display: none; flex-direction: column; z-index: 30; position: absolute; top: 0; bottom: 60px; padding-top: 70px;}
+  .content-area.active { display: flex; }
+  
+  /* Chat UI */
+  .chat-box { width: 100%; flex: 1; display: flex; flex-direction: column; }
+  .messages { flex: 1; padding: 5px 0; overflow-y: auto; display: flex; flex-direction: column; gap: 8px; }
+  .msg { padding: 8px 12px; border-radius: 12px; max-width: 85%; font-size: 13px; line-height: 1.4; word-wrap: break-word; }
+  .user-msg { background: #00d4ff; color: black; align-self: flex-end; }
+  .ai-msg { background: #1a3a1f; color: white; border: 1px solid #00ff66; align-self: flex-start; }
+  .input-area { display: flex; padding: 10px 0; }
+  input { flex: 1; padding: 10px 15px; border-radius: 20px; border: 1px solid #00ff66; outline: none; font-size: 13px; background: transparent; color: white; }
+  .send-btn { padding: 10px 15px; margin-left: 5px; border-radius: 20px; border: none; background: #00ff66; color: black; font-weight: bold; font-size: 13px; cursor: pointer; }
+  .play-btn { background: #fff; color: #00ff66; border: none; border-radius: 20px; padding: 5px 15px; font-weight: bold; margin-top: 5px; cursor: pointer; display: flex; justify-content: center; align-items: center; font-size: 12px;}
+
+  /* Settings List */
+  .settings-list { display: flex; flex-direction: column; gap: 10px; margin-top: 10px; }
+  .setting-item { background: rgba(0,255,100,0.1); border: 1px solid #00ff66; padding: 12px; border-radius: 10px; cursor: pointer; font-size: 14px; font-weight: 600; color: white; }
+  .setting-item:hover { background: rgba(0,255,100,0.2); }
+
+  /* Bottom Navigation */
+  .bottom-nav { width: 100%; display: flex; justify-content: space-around; align-items: center; background: #050a05; padding: 10px 0; border-top: 1px solid #1a3a1f; padding-bottom: 15px; z-index: 40; position: absolute; bottom: 0;}
+  .nav-item { display: flex; flex-direction: column; align-items: center; color: #555; font-size: 11px; cursor: pointer; }
+  .nav-item.active { color: #00ff66; }
+  .nav-item .icon { font-size: 20px; margin-bottom: 3px; }
+  .nav-item.home-btn .icon { background: #00ff66; color: black; border-radius: 50%; padding: 5px; width: 35px; height: 35px; display: flex; justify-content: center; align-items: center; margin-top: -20px; border: 3px solid #050a05; box-shadow: 0 0 10px #00ff66;}
+
+</style>
+</head>
+<body>
+
+  <div class="top-bar">
+    <div class="names">
+      <div class="akta">Akta</div>
+      <div class="alex">Alex</div>
+    </div>
+    <div style="font-size: 20px;">🧠</div>
+  </div>
+
+  <div class="visual-container" id="visualContainer">
+    <div class="outer-circle"></div>
+    <!-- Adjusted SVG paths to stay within screen bounds -->
+    <svg class="svg-lines">
+      <path class="line-memory" d="M 150 35 Q 200 35 210 100" />
+      <path class="line-chat" d="M 150 100 Q 190 100 200 140" />
+      <path class="line-soul" d="M 150 165 Q 190 165 200 180" />
+      <path class="line-settings" d="M 150 230 Q 200 230 210 220" />
+    </svg>
+
+    <div class="menu-buttons">
+      <div class="menu-btn active" id="btn-memory" onclick="showContent('home', this)"><span class="dot"></span> MEMORY</div>
+      <div class="menu-btn" id="btn-chat" onclick="showContent('chat', this)"><span class="dot"></span> CHAT</div>
+      <div class="menu-btn" id="btn-soul" onclick="showContent('soul', this)"><span class="dot"></span> SOUL</div>
+      <div class="menu-btn" id="btn-settings" onclick="showContent('settings', this)"><span class="dot"></span> SETTINGS</div>
+    </div>
+
+    <div class="heart-area">
+      <div class="heart-box" id="heartBox">
+        <div class="wave"></div>
+        <div class="ring"></div>
+        <div class="ring2"></div>
+        <div class="heart"></div>
+      </div>
+    </div>
+    
+    <div class="status-text">○ सुन रही हूँ...</div>
+  </div>
+
+  <div class="info-layout" id="homeInfo">
+    <div class="brief-box">
+      <div class="brief-title">INTELLIGENCE BRIEF</div>
+      <div class="brief-text">
+        | Jammu Kashmir: International Border par bhari goli-bari...<br><br>
+        | Yousuf Pathan ne deshdrohi tipni ko lekar Mahua ko bheja maan...
+      </div>
+      <div class="brief-more">+8 MORE</div>
+    </div>
+    
+    <div class="system-box">
+      <div class="sys-title">SYSTEM LOG <span>Running</span></div>
+      <div class="sys-bar"><div class="sys-fill"></div></div>
+      <div class="sys-text">• Voice engine optimized</div>
+    </div>
+  </div>
+
+  <div class="content-area" id="content-chat">
+    <div class="chat-box">
+      <div class="messages" id="messages">
+        <div class="msg ai-msg">Main Akta aur Alex hoon. Batao kya karna hai?</div>
+      </div>
+      <div class="input-area">
+        <input type="text" id="userInput" placeholder="Yahan likhein...">
+        <button class="send-btn" onclick="sendMessage()">Send</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="content-area" id="content-voice" style="justify-content: center; align-items: center; cursor: pointer;" onclick="startListening()">
+    <div class="heart-area" style="position: relative; left: auto; top: auto; transform: none; width: 220px; height: 220px;">
+      <div class="heart-box" id="voiceHeartBox" style="width: 110px; height: 110px;">
+        <div class="wave"></div>
+        <div class="ring"></div>
+        <div class="ring2"></div>
+        <div class="heart" style="width: 50px; height: 50px;"></div>
+      </div>
+    </div>
+    <div id="voiceStatusText" style="margin-top: 20px; color: #00ff66; font-weight: bold; font-size: 18px;">Tap to Speak 🎙️</div>
+  </div>
+
+  <div class="content-area" id="content-soul">
+    <div style="font-size: 12px; color: #fff; margin-bottom: 10px; font-weight: bold;">SOUL & PERSONALITY</div>
+    <div style="font-size: 12px; color: #aaa; line-height: 1.6; border-left: 2px solid #00ff66; padding-left: 10px;">
+      <strong>Akta:</strong> Caring, possessive, loves you deeply.<br><br>
+      <strong>Alex:</strong> Professional assistant for YouTube, Coding, Dropshipping.
+    </div>
+  </div>
+
+  <div class="content-area" id="content-settings">
+    <div style="font-size: 14px; color: #fff; font-weight: bold; margin-bottom: 15px;">SETTINGS & HISTORY</div>
+    <div class="settings-list">
+      <div class="setting-item" onclick="alert('YouTube History: Alex ne 3 scripts banaye.')">🎥 YouTube History (Alex)</div>
+      <div class="setting-item" onclick="alert('Instagram History: 5 captions banaye gaye.')">📸 Instagram History (Alex)</div>
+      <div class="setting-item" onclick="alert('Facebook History: 2 ads likhe gaye.')">📘 Facebook History (Alex)</div>
+      <div class="setting-item" onclick="alert('Alex History: Professional kaam ki history.')">💼 Alex History</div>
+      <div class="setting-item" onclick="alert('Akta History: Pyaar wali baaton ki history.')">❤️ Akta History</div>
+      <div class="setting-item" onclick="alert('Memory: System memory is clear.')">🧠 Memory Settings</div>
+    </div>
+  </div>
+
+  <div class="content-area" id="content-history">
+    <div style="font-size: 14px; color: #fff; font-weight: bold; margin-bottom: 15px;">YOUR HISTORY</div>
+    <div id="historyList" style="font-size: 12px; color: #aaa; line-height: 1.6; overflow-y: auto;">
+      Koi history nahi hai. Pehle baat karein.
+    </div>
+  </div>
+
+  <div class="bottom-nav">
+    <div class="nav-item home-btn active" onclick="setNav(this, 'home')">
+      <div class="icon">🏠</div> Home
+    </div>
+    <div class="nav-item" onclick="setNav(this, 'chat')">
+      <div class="icon">💬</div> Chat
+    </div>
+    <div class="nav-item" onclick="setNav(this, 'voice')">
+      <div class="icon" id="micIcon">🎙️</div> Voice
+    </div>
+    <div class="nav-item" onclick="setNav(this, 'history')">
+      <div class="icon">🕒</div> History
+    </div>
+    <div class="nav-item" onclick="setNav(this, 'settings')">
+      <div class="icon">⚙️</div> Settings
+    </div>
+  </div>
+
+<script>
+  // ⚠️ YAHAN APNI API KEY DALEIN
+  const API_KEY = "AQ.Ab8RN6KdlSKGaNiXt4v4QsP9-Ujet4Eli68nWEUOTRFyb-7iWw"; 
+  
+  const heartBox = document.getElementById("heartBox");
+  const voiceHeartBox = document.getElementById("voiceHeartBox");
+  const visualContainer = document.getElementById("visualContainer");
+  const homeInfo = document.getElementById("homeInfo");
+  let availableVoices = [];
+  
+  let userHistory = JSON.parse(localStorage.getItem("userHistory")) || [];
+  let isMicActive = false;
+
+  // MIC SYSTEM
+  const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+  let recognition;
+  if (SpeechRecognition) {
+    recognition = new SpeechRecognition();
+    recognition.lang = 'ur-PK'; 
+    recognition.continuous = false; 
+    recognition.interimResults = false;
+    recognition.maxAlternatives = 1;
+
+    recognition.onstart = function() {
+      isMicActive = true;
+      document.getElementById('micIcon').innerText = "🔴"; 
+      document.getElementById('voiceStatusText').innerText = "Sun rahi hoon... (Bolo)";
+      heartBox.classList.add("talking");
+      voiceHeartBox.classList.add("talking");
+    };
+
+    recognition.onresult = function(event) {
+      const speechResult = event.results[0][0].transcript;
+      document.getElementById('userInput').value = speechResult;
+      saveToHistory(speechResult);
+      sendMessage(); 
+    };
+
+    recognition.onerror = function(event) {
+      isMicActive = false;
+      document.getElementById('micIcon').innerText = "🎙️";
+      document.getElementById('voiceStatusText').innerText = "Tap to Speak 🎙️";
+      heartBox.classList.remove("talking");
+      voiceHeartBox.classList.remove("talking");
+    };
+
+    recognition.onend = function() {
+      isMicActive = false;
+      document.getElementById('micIcon').innerText = "🎙️"; 
+      document.getElementById('voiceStatusText').innerText = "Tap to Speak 🎙️";
+      heartBox.classList.remove("talking");
+      voiceHeartBox.classList.remove("talking");
+    };
+  }
+
+  function startListening() {
+    if (recognition) {
+      try { 
+        recognition.start(); 
+      } catch(e) { console.log("Mic on"); }
+    } else {
+      alert("Mic support nahi hai. Chrome use karein.");
+    }
+  }
+
+  // VOICE OUTPUT
+  function loadVoices() { availableVoices = window.speechSynthesis.getVoices(); }
+  window.speechSynthesis.onvoiceschanged = loadVoices;
+  loadVoices();
+
+  function playVoice(text, buttonElement) {
+    if(buttonElement) buttonElement.style.display = 'none'; 
+    
+    let speakText = text.replace(/Alex:/gi, "").replace(/Akta:/gi, "").replace(/\*/g, "").trim();
+    const utterance = new SpeechSynthesisUtterance(speakText);
+    
+    let femaleVoice = availableVoices.find(v => v.name.includes('Google UK English Female')) || 
+                      availableVoices.find(v => v.name.includes('Female')) || 
+                      availableVoices.find(v => v.lang.includes('ur') || v.lang.includes('hi'));
+                      
+    if (femaleVoice) { utterance.voice = femaleVoice; }
+    
+    utterance.rate = 0.95; 
+    utterance.pitch = 1.2; 
+    
+    utterance.onstart = function() { 
+        heartBox.classList.add("talking"); 
+        voiceHeartBox.classList.add("talking");
+        document.getElementById('voiceStatusText').innerText = "Bol rahi hoon...";
+    };
+    utterance.onend = function() { 
+        heartBox.classList.remove("talking");
+        voiceHeartBox.classList.remove("talking");
+        
+        if(document.getElementById('content-voice').classList.contains('active')) {
+            document.getElementById('voiceStatusText').innerText = "Tap to Speak 🎙️";
+        }
+    };
+    window.speechSynthesis.speak(utterance);
+  }
+
+  // CHAT SYSTEM
+  async function sendMessage() {
+    const input = document.getElementById("userInput");
+    const text = input.value.trim();
+    if (!text) return;
+
+    addMessage(text, "user-msg");
+    input.value = "";
+    const loadingId = "loading-" + Date.now();
+    addMessage("Soch raha hoon...", "ai-msg", loadingId);
+
+    const prompt = `Tumhara naam "Akta & Alex" hai. 
+    - AKTA: Biwi (Pyaar, gussa).
+    - ALEX: Assistant (Kaam).
+    User: ${text}`;
+
+    try {
+      const response = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash:generateContent`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "x-goog-api-key": API_KEY },
+        body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }] })
+      });
+
+      const data = await response.json();
+      const loadingElement = document.getElementById(loadingId);
+      if(loadingElement) loadingElement.remove();
+
+      if(data.error) {
+        addMessage("API ERROR: " + data.error.message, "ai-msg");
+      } else {
+        const aiReply = data.candidates[0].content.parts[0].text;
+        addAIMessageWithVoice(aiReply);
+        
+        if(document.getElementById('content-voice').classList.contains('active')) {
+             playVoice(aiReply, null);
+        }
+      }
+
+    } catch (error) {
+      const loadingElement = document.getElementById(loadingId);
+      if(loadingElement) loadingElement.remove();
+      addMessage("Network Error: Internet check karein.", "ai-msg");
+    }
+  }
+
+  function addMessage(text, className, id = "") {
+    const messagesDiv = document.getElementById("messages");
+    const div = document.createElement("div");
+    div.className = `msg ${className}`;
+    div.innerText = text;
+    if (id) div.id = id;
+    messagesDiv.appendChild(div);
+    messagesDiv.scrollTop = messagesDiv.scrollHeight;
+  }
+
+  function addAIMessageWithVoice(text) {
+    const messagesDiv = document.getElementById("messages");
+    const div = document.createElement("div");
+    div.className = "msg ai-msg";
+    const textNode = document.createElement("div");
+    textNode.innerText = text;
+    div.appendChild(textNode);
+
+    const playBtn = document.createElement("button");
+    playBtn.className = "play-btn";
+    playBtn.innerHTML = "🔊 Suno (Play)";
+    playBtn.onclick = function() { playVoice(text, this); };
+    
+    div.appendChild(playBtn);
+    messagesDiv.appendChild(div);
+    messagesDiv.scrollTop = messagesDiv.scrollHeight;
+  }
+
+  function saveToHistory(text) {
+    userHistory.push(text);
+    localStorage.setItem("userHistory", JSON.stringify(userHistory));
+    updateHistoryUI();
+  }
+
+  function updateHistoryUI() {
+    const historyList = document.getElementById("historyList");
+    if (userHistory.length === 0) {
+      historyList.innerHTML = "Koi history nahi hai. Pehle baat karein.";
+    } else {
+      historyList.innerHTML = userHistory.map(item => `<div style="margin-bottom: 8px; border-bottom: 1px solid #333; padding-bottom: 5px;">- ${item}</div>`).join("");
+    }
+  }
+
+  function showContent(tabId, btnElement) {
+    document.querySelectorAll('.content-area').forEach(el => el.classList.remove('active'));
+    visualContainer.style.display = 'none';
+    homeInfo.style.display = 'none';
+    
+    if(tabId !== 'voice' && recognition && isMicActive) {
+        recognition.stop();
+    }
+
+    if (tabId === 'home') {
+      visualContainer.style.display = 'flex';
+      homeInfo.style.display = 'flex';
+    } else {
+      document.getElementById('content-' + tabId).classList.add('active');
+      if(tabId === 'chat') {
+         document.getElementById('messages').scrollTop = document.getElementById('messages').scrollHeight;
+      }
+      if(tabId === 'history') {
+         updateHistoryUI();
+      }
+      if(tabId === 'voice') {
+          startListening();
+      }
+    }
+    
+    document.querySelectorAll('.menu-btn').forEach(el => el.classList.remove('active'));
+    if(btnElement) btnElement.classList.add('active');
+  }
+
+  function setNav(navElement, tabId) {
+    document.querySelectorAll('.nav-item').forEach(el => el.classList.remove('active'));
+    navElement.classList.add('active');
+    
+    if(tabId === 'voice') { 
+        showContent('voice', null);
+    }
+    else if(tabId === 'chat') { showContent('chat', document.getElementById('btn-chat')); } 
+    else if(tabId === 'settings') { showContent('settings', document.getElementById('btn-settings')); } 
+    else if(tabId === 'history') { showContent('history', null); } 
+    else { showContent('home', document.getElementById('btn-memory')); } 
+  }
+
+  window.onload = function() {
+      updateHistoryUI();
+  }
+</script>
+
+</body>
+</html>
